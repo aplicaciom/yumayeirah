@@ -190,7 +190,7 @@
   const candadoEmoji = document.getElementById('candadoEmoji');
   const candadoTxt = document.getElementById('candadoTxt');
   const nombreInput = document.getElementById('nombreInput');
-  const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   const sospechas = [
     '¿Mmm... segura que eres Yumayeirah? 🤨',
     'Ese no es el nombre... ¿quién eres tú? 🤨',
@@ -234,7 +234,7 @@
   // Botón NO que se escapa
   const frases = [
     '¿Segura?', 'Piénsalo otra vez', 'Ese botón no funciona',
-    'No puedes atraparlo AJSFDJASF', 'El sí te está esperando , 'Inténtalo con el otro',
+    'No puedes atraparlo AJSFDJASF', 'El sí te está esperando', 'Inténtalo con el otro',
     'COMO QUE NO', 'Ya ríndete y dime que sí'
   ];
   let intentos = 0;
