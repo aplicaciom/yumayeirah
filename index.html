@@ -125,7 +125,7 @@
 <div class="candado" id="candado">
   <div class="candado-emoji" id="candadoEmoji">🔒</div>
   <h3>Esta carta es secreta</h3>
-  <p id="candadoTxt">Para abrirla, escribe el nombre de quien te la envió 💭</p>
+  <p id="candadoTxt">Para abrirla, escribe mi nombre 👀</p>
   <input type="text" id="nombreInput" placeholder="Escribe su nombre..." autocomplete="off">
   <button id="btnEntrar">Abrir 💌</button>
 </div>
@@ -136,16 +136,16 @@
     <div class="cuerpo"></div>
     <div class="sello">💌</div>
   </div>
-  <div class="pista">Toca la carta, Yumayeirah ✨</div>
+  <div class="pista">Abre la carta, Yumayeirah</div>
 </div>
 
 <div class="carta" id="carta">
   <span class="emoji">💖</span>
   <h1>Yumayeirah</h1>
-  <p>Desde que llegaste, mis días tienen más color.<br>
-     Me encanta tu sonrisa, tu forma de ser y cada momento a tu lado.<br>
+  <p>Te escribi solo para conocerte, pero entre mas te conocia.<br>
+    Mas me llamavas la atencion para ser algo mas que amigos.<br>
      Así que hoy quiero preguntarte algo muy importante...</p>
-  <h2>¿Quieres ser mi novia? 🥺</h2>
+  <h2>¿Quieres ser mi novia? </h2>
   <div class="botones">
     <button id="si">Sí 💕</button>
     <button id="no">No</button>
@@ -156,7 +156,7 @@
 <div class="final" id="final">
   <div class="grande">💞</div>
   <h1>¡Sabía que dirías que sí!</h1>
-  <p>Me haces la persona más feliz del mundo, Yumayeirah.<br>Prometo cuidarte, hacerte reír y quererte cada día un poquito más. 💗</p>
+  <p>Yumayeirah.<br>Como te dije quiero ser tu todo 👻, tu pasado presente y futuro. 💗</p>
   <div class="cert-wrap">
     <canvas id="certCanvas" width="1200" height="850"></canvas>
     <button class="btn-cert" id="descargar">Descargar certificado 📜</button>
@@ -233,9 +233,9 @@
 
   // Botón NO que se escapa
   const frases = [
-    '¿Segura? 🥺', 'Piénsalo otra vez 😢', 'Ese botón no funciona 😅',
-    'No puedes atraparlo 😜', 'El sí te está esperando 💕', 'Inténtalo con el otro 😏',
-    'Me vas a romper el corazón 💔', 'Ya ríndete y dime que sí 🙈'
+    '¿Segura?', 'Piénsalo otra vez', 'Ese botón no funciona',
+    'No puedes atraparlo AJSFDJASF', 'El sí te está esperando , 'Inténtalo con el otro',
+    'COMO QUE NO', 'Ya ríndete y dime que sí'
   ];
   let intentos = 0;
   let escalaSi = 1;
@@ -291,7 +291,7 @@
       no.textContent = 'Sí 💕';
       no.classList.add('convertido');
       no.style.transform = 'scale(1)';
-      fraseNo.textContent = 'Ups... ahora los dos botones dicen que sí 😏💕';
+      fraseNo.textContent = 'Ups... ahora los dos botones dicen que sí';
     }
   }
 
@@ -344,8 +344,8 @@
     ctx.fillText(`Yumayeirah  &  ${NOVIO}`, W / 2, 400);
 
     ctx.fillStyle = '#6b3a4d'; ctx.font = '400 26px Poppins';
-    ctx.fillText('aceptaron ser novios oficialmente, con todo el corazón', W / 2, 470);
-    ctx.fillText('y sin posibilidad de devolución 💕', W / 2, 510);
+    ctx.fillText('aceptaron ser novios oficialmente', W / 2, 470);
+    ctx.fillText('y sin posibilidad de devolución 😈', W / 2, 510);
 
     ctx.fillStyle = '#d6215f'; ctx.font = '600 28px Poppins';
     ctx.fillText(fechaTexto, W / 2, 590);
