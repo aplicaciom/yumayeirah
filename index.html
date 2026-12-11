@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Yumayeirah 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh; overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at 30% 20%, #ffd6e7 0%, #ffb3cf 40%, #ff8fb8 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .heart-bg {
+    position: fixed; bottom: -40px; pointer-events: none; z-index: 0;
+    animation: subir linear forwards; opacity: .7;
+  }
+  @keyframes subir { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+
+  /* ---------- SOBRE ---------- */
+  .escena { position: relative; z-index: 2; text-align: center; }
+  .sobre {
+    width: 300px; height: 200px; position: relative; cursor: pointer;
+    margin: 0 auto; animation: flotar 3s ease-in-out infinite;
+  }
+  @keyframes flotar { 50% { transform: translateY(-10px); } }
+  .sobre .cuerpo {
+    position: absolute; inset: 0; background: #fff0f5; border-radius: 6px;
+    box-shadow: 0 15px 35px rgba(180, 30, 80, .3); z-index: 3;
+    background: linear-gradient(to top right, #ffe3ee 50%, transparent 50%) left/50% 100% no-repeat,
+                linear-gradient(to top left, #ffe3ee 50%, transparent 50%) right/50% 100% no-repeat, #fff5f8;
+  }
+  .sobre .tapa {
+    position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 4;
+    border-left: 150px solid transparent; border-right: 150px solid transparent;
+    border-top: 110px solid #ffc2d6; transform-origin: top;
+    transition: transform .6s ease, z-index 0s .3s;
+  }
+  .sobre .sello {
+    position: absolute; left: 50%; top: 85px; transform: translate(-50%, -50%);
+    font-size: 40px; z-index: 5; transition: opacity .3s;
+  }
+  .sobre.abierto { animation: none; }
+  .sobre.abierto .tapa { transform: rotateX(180deg); z-index: 1; }
+  .sobre.abierto .sello { opacity: 0; }
+  .pista { margin-top: 22px; color: #a3154a; font-weight: 600; animation: latir 1.2s infinite; }
+  @keyframes latir { 50% { transform: scale(1.06); } }
+
+  /* ---------- CARTA ---------- */
+  .carta {
+    position: fixed; z-index: 10; left: 50%; top: 50%;
+    width: min(90vw, 420px); padding: 34px 26px 30px;
+    background: #fffdfd; border-radius: 22px; text-align: center;
+    box-shadow: 0 25px 60px rgba(160, 20, 70, .35);
+    transform: translate(-50%, -50%) scale(.3); opacity: 0; pointer-events: none;
+    transition: transform .7s cubic-bezier(.2, 1.4, .4, 1), opacity .4s;
+  }
+  .carta.visible { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+  .carta .emoji { font-size: 60px; display: block; margin-bottom: 6px; }
+  .carta h1 { font-family: 'Dancing Script', cursive; color: #d6215f; font-size: 42px; line-height: 1.1; }
+  .carta p { color: #6b3a4d; margin: 14px 0 6px; font-size: 15px; line-height: 1.6; }
+  .carta h2 { color: #b0174e; font-size: 22px; margin: 16px 0 24px; }
+  .botones { display: flex; gap: 16px; justify-content: center; align-items: center; min-height: 60px; }
+  button {
+    font-family: 'Poppins', sans-serif; font-weight: 600; border: none; cursor: pointer;
+    border-radius: 50px; padding: 13px 34px; font-size: 18px;
+    transition: transform .25s, box-shadow .25s;
+  }
+  #si { background: linear-gradient(135deg, #ff4d88, #e0115f); color: #fff; box-shadow: 0 8px 20px rgba(224, 17, 95, .45); }
+  #si:hover { transform: scale(1.08); }
+  #no { background: #f1f1f1; color: #777; }
+  #no.escapando { position: fixed; z-index: 20; transition: left .25s ease, top .25s ease; }
+  .frase-no { margin-top: 16px; min-height: 22px; color: #c2185b; font-size: 14px; font-style: italic; }
+
+  /* ---------- FINAL ---------- */
+  .final {
+    position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 20px;
+    background: radial-gradient(circle, #ff8fb8, #e0115f); color: #fff;
+    opacity: 0; pointer-events: none; transition: opacity .8s;
+  }
+  .final.visible { opacity: 1; pointer-events: auto; }
+  .final .grande { font-size: 110px; animation: latir 1s infinite; }
+  .final h1 { font-family: 'Dancing Script', cursive; font-size: 54px; margin: 10px 0; }
+  .final p { font-size: 18px; max-width: 420px; line-height: 1.6; }
+  .final { justify-content: center; padding: 2vh 14px; gap: 1vh; }
+  .final .grande { font-size: clamp(40px, 8vh, 80px); }
+  .final h1 { font-size: clamp(30px, 5.5vh, 50px); margin: 0; }
+  .final p { font-size: clamp(13px, 2vh, 17px); line-height: 1.45; }
+  #no.convertido { background: linear-gradient(135deg, #ff4d88, #e0115f); color: #fff; box-shadow: 0 8px 20px rgba(224, 17, 95, .45); }
+  .gatito { position: fixed; z-index: 25; font-size: 70px; pointer-events: none; animation: gatito 1.8s ease forwards; }
+  @keyframes gatito { 0% { transform: scale(0); opacity: 0; } 20% { transform: scale(1.2); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-40px); opacity: 0; } }
+  .cert-wrap { margin-top: 1vh; width: min(92vw, 520px, 60vh); opacity: 0; transform: translateY(30px); transition: all .8s .6s; }
+  .final.visible .cert-wrap { opacity: 1; transform: none; }
+  #certCanvas { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 50px rgba(90, 0, 30, .45); display: block; }
+  .btn-cert { margin-top: 1.5vh; padding: 10px 26px; background: #fff; color: #d6215f; box-shadow: 0 8px 20px rgba(90, 0, 30, .3); font-size: 16px; }
+  .oculto { display: none !important; }
+  .candado {
+    position: relative; z-index: 5; width: min(88vw, 360px); padding: 30px 24px;
+    background: #fffdfd; border-radius: 22px; text-align: center;
+    box-shadow: 0 25px 60px rgba(160, 20, 70, .35); transition: opacity .4s, transform .4s;
+  }
+  .candado.saliendo { opacity: 0; transform: scale(.8); }
+  .candado-emoji { font-size: 64px; transition: transform .3s; }
+  .candado-emoji.pop { animation: pop .5s; }
+  @keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  .candado h3 { color: #d6215f; font-size: 22px; margin: 8px 0 6px; }
+  .candado p { color: #6b3a4d; font-size: 14px; margin-bottom: 18px; min-height: 40px; }
+  .candado input {
+    width: 100%; padding: 13px 16px; border-radius: 50px; border: 2px solid #ffc2d6;
+    font-family: 'Poppins', sans-serif; font-size: 16px; text-align: center; outline: none; color: #b0174e;
+  }
+  .candado input:focus { border-color: #ff4d88; }
+  .candado button { margin-top: 16px; background: linear-gradient(135deg, #ff4d88, #e0115f); color: #fff; box-shadow: 0 8px 20px rgba(224, 17, 95, .45); }
+  .temblar { animation: temblar .45s; }
+  @keyframes temblar { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+  .confeti { position: fixed; top: -30px; z-index: 31; pointer-events: none; animation: caer linear forwards; }
+  @keyframes caer { to { transform: translateY(110vh) rotate(540deg); } }
+</style>
+</head>
+<body>
+
+<div class="candado" id="candado">
+  <div class="candado-emoji" id="candadoEmoji">🔒</div>
+  <h3>Esta carta es secreta</h3>
+  <p id="candadoTxt">Para abrirla, escribe el nombre de quien te la envió 💭</p>
+  <input type="text" id="nombreInput" placeholder="Escribe su nombre..." autocomplete="off">
+  <button id="btnEntrar">Abrir 💌</button>
+</div>
+
+<div class="escena oculto" id="escena">
+  <div class="sobre" id="sobre">
+    <div class="tapa"></div>
+    <div class="cuerpo"></div>
+    <div class="sello">💌</div>
+  </div>
+  <div class="pista">Toca la carta, Yumayeirah ✨</div>
+</div>
+
+<div class="carta" id="carta">
+  <span class="emoji">💖</span>
+  <h1>Yumayeirah</h1>
+  <p>Desde que llegaste, mis días tienen más color.<br>
+     Me encanta tu sonrisa, tu forma de ser y cada momento a tu lado.<br>
+     Así que hoy quiero preguntarte algo muy importante...</p>
+  <h2>¿Quieres ser mi novia? 🥺</h2>
+  <div class="botones">
+    <button id="si">Sí 💕</button>
+    <button id="no">No</button>
+  </div>
+  <div class="frase-no" id="fraseNo"></div>
+</div>
+
+<div class="final" id="final">
+  <div class="grande">💞</div>
+  <h1>¡Sabía que dirías que sí!</h1>
+  <p>Me haces la persona más feliz del mundo, Yumayeirah.<br>Prometo cuidarte, hacerte reír y quererte cada día un poquito más. 💗</p>
+  <div class="cert-wrap">
+    <canvas id="certCanvas" width="1200" height="850"></canvas>
+    <button class="btn-cert" id="descargar">Descargar certificado 📜</button>
+  </div>
+</div>
+
+<script>
+  const sobre = document.getElementById('sobre');
+  const escena = document.getElementById('escena');
+  const carta = document.getElementById('carta');
+  const si = document.getElementById('si');
+  const no = document.getElementById('no');
+  const fraseNo = document.getElementById('fraseNo');
+  const final = document.getElementById('final');
+
+  // Corazones de fondo
+  const iconos = ['💗', '💕', '💖', '❤️', '🌸', '✨'];
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart-bg';
+    h.textContent = iconos[Math.floor(Math.random() * iconos.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (16 + Math.random() * 22) + 'px';
+    h.style.animationDuration = (5 + Math.random() * 5) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 10000);
+  }, 350);
+
+  // Candado: debe escribir el nombre del novio
+  const candado = document.getElementById('candado');
+  const candadoEmoji = document.getElementById('candadoEmoji');
+  const candadoTxt = document.getElementById('candadoTxt');
+  const nombreInput = document.getElementById('nombreInput');
+  const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const sospechas = [
+    '¿Mmm... segura que eres Yumayeirah? 🤨',
+    'Ese no es el nombre... ¿quién eres tú? 🤨',
+    'Ajá... ¿y a ese quién lo conoce? 🤨',
+    'Piensa bien... es alguien especial 🤨'
+  ];
+  let fallos = 0;
+
+  function intentarEntrar() {
+    const valor = normalizar(nombreInput.value);
+    if (valor && valor.includes(normalizar(NOVIO))) {
+      candadoEmoji.textContent = '🥰';
+      candadoEmoji.classList.remove('pop'); void candadoEmoji.offsetWidth; candadoEmoji.classList.add('pop');
+      candadoTxt.textContent = '¡Esa es mi chica! Abriendo carta... 💖';
+      setTimeout(() => {
+        candado.classList.add('saliendo');
+        setTimeout(() => { candado.classList.add('oculto'); escena.classList.remove('oculto'); }, 400);
+      }, 1000);
+    } else {
+      candadoEmoji.textContent = '🤨';
+      candadoEmoji.classList.remove('pop'); void candadoEmoji.offsetWidth; candadoEmoji.classList.add('pop');
+      candadoTxt.textContent = valor ? sospechas[fallos % sospechas.length] : 'Tienes que escribir un nombre 🤨';
+      fallos++;
+      candado.classList.remove('temblar'); void candado.offsetWidth; candado.classList.add('temblar');
+      nombreInput.value = '';
+    }
+  }
+  document.getElementById('btnEntrar').addEventListener('click', intentarEntrar);
+  nombreInput.addEventListener('keydown', e => { if (e.key === 'Enter') intentarEntrar(); });
+
+  // Abrir carta
+  sobre.addEventListener('click', () => {
+    sobre.classList.add('abierto');
+    setTimeout(() => {
+      escena.style.transition = 'opacity .4s';
+      escena.style.opacity = '0';
+      carta.classList.add('visible');
+    }, 700);
+  });
+
+  // Botón NO que se escapa
+  const frases = [
+    '¿Segura? 🥺', 'Piénsalo otra vez 😢', 'Ese botón no funciona 😅',
+    'No puedes atraparlo 😜', 'El sí te está esperando 💕', 'Inténtalo con el otro 😏',
+    'Me vas a romper el corazón 💔', 'Ya ríndete y dime que sí 🙈'
+  ];
+  let intentos = 0;
+  let escalaSi = 1;
+
+  const NOVIO = 'Joel'; // ← cambia aquí tu nombre
+  let convertido = false;
+
+  function escapar(e) {
+    if (e) e.preventDefault();
+    if (convertido) { aceptar(); return; }
+    const r = no.getBoundingClientRect();
+    if (!no.classList.contains('escapando')) {
+      document.body.appendChild(no); // sacarlo de la carta para que no se pierda
+      no.style.left = r.left + 'px';
+      no.style.top = r.top + 'px';
+      no.classList.add('escapando');
+      void no.offsetWidth;
+    }
+    const margen = 15;
+    const maxX = window.innerWidth - no.offsetWidth - margen;
+    const maxY = window.innerHeight - no.offsetHeight - margen;
+    let x, y, tries = 0;
+    do {
+      x = margen + Math.random() * (maxX - margen);
+      y = margen + Math.random() * (maxY - margen);
+      tries++;
+    } while (Math.hypot(x - r.left, y - r.top) < 150 && tries < 20);
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+
+    fraseNo.textContent = frases[intentos % frases.length];
+    intentos++;
+    escalaSi = Math.min(escalaSi + 0.12, 1.8);
+    si.style.transform = `scale(${escalaSi})`;
+
+    // --- Remate gracioso ---
+    if (intentos >= 5) {
+      const escalaNo = Math.max(1 - (intentos - 4) * 0.13, 0.35);
+      no.style.transform = `scale(${escalaNo})`;
+    }
+    if (intentos === 6 || intentos === 8) {
+      const g = document.createElement('div');
+      g.className = 'gatito';
+      g.textContent = '😿';
+      g.style.left = (x - 10) + 'px';
+      g.style.top = Math.max(y - 90, 10) + 'px';
+      document.body.appendChild(g);
+      setTimeout(() => g.remove(), 1900);
+      fraseNo.textContent = 'Mira, hiciste llorar al gatito 😿';
+    }
+    if (intentos >= 10) {
+      convertido = true;
+      no.textContent = 'Sí 💕';
+      no.classList.add('convertido');
+      no.style.transform = 'scale(1)';
+      fraseNo.textContent = 'Ups... ahora los dos botones dicen que sí 😏💕';
+    }
+  }
+
+  no.addEventListener('mouseenter', escapar);
+  no.addEventListener('touchstart', escapar, { passive: false });
+  no.addEventListener('click', escapar);
+
+  // Botón SÍ
+  si.addEventListener('click', aceptar);
+
+  // --- Certificado ---
+  const canvas = document.getElementById('certCanvas');
+  const ctx = canvas.getContext('2d');
+  let fechaTexto = '';
+
+  function corazon(cx, cy, s, color) {
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(0, 6);
+    ctx.bezierCurveTo(-12, -4, -6, -16, 0, -8);
+    ctx.bezierCurveTo(6, -16, 12, -4, 0, 6);
+    ctx.fill(); ctx.restore();
+  }
+
+  async function dibujarCertificado() {
+    try {
+      await document.fonts.load('700 80px "Dancing Script"');
+      await document.fonts.load('600 30px Poppins');
+    } catch (e) {}
+    const W = canvas.width, H = canvas.height;
+    // Fondo
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#fffaf3'); g.addColorStop(1, '#ffeef4');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // Marcos
+    ctx.strokeStyle = '#d6215f'; ctx.lineWidth = 10; ctx.strokeRect(30, 30, W - 60, H - 60);
+    ctx.strokeStyle = '#e8a33d'; ctx.lineWidth = 3; ctx.strokeRect(50, 50, W - 100, H - 100);
+    // Corazones en esquinas
+    [[90, 95], [W - 90, 95], [90, H - 85], [W - 90, H - 85]].forEach(([x, y]) => corazon(x, y, 2.2, '#ff4d88'));
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#e8a33d'; ctx.font = '600 26px Poppins';
+    ctx.fillText('— CERTIFICADO OFICIAL —', W / 2, 140);
+    ctx.fillStyle = '#d6215f'; ctx.font = '700 84px "Dancing Script"';
+    ctx.fillText('de Noviazgo', W / 2, 230);
+
+    ctx.fillStyle = '#6b3a4d'; ctx.font = '400 26px Poppins';
+    ctx.fillText('Por medio del presente se certifica que', W / 2, 310);
+
+    ctx.fillStyle = '#b0174e'; ctx.font = '700 72px "Dancing Script"';
+    ctx.fillText(`Yumayeirah  &  ${NOVIO}`, W / 2, 400);
+
+    ctx.fillStyle = '#6b3a4d'; ctx.font = '400 26px Poppins';
+    ctx.fillText('aceptaron ser novios oficialmente, con todo el corazón', W / 2, 470);
+    ctx.fillText('y sin posibilidad de devolución 💕', W / 2, 510);
+
+    ctx.fillStyle = '#d6215f'; ctx.font = '600 28px Poppins';
+    ctx.fillText(fechaTexto, W / 2, 590);
+
+    // Firmas
+    ctx.strokeStyle = '#6b3a4d'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(190, 715); ctx.lineTo(500, 715); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W - 500, 715); ctx.lineTo(W - 190, 715); ctx.stroke();
+    ctx.fillStyle = '#b0174e'; ctx.font = '700 46px "Dancing Script"';
+    ctx.fillText('Yumayeirah', 345, 700);
+    ctx.fillText(NOVIO, W - 345, 700);
+    ctx.fillStyle = '#6b3a4d'; ctx.font = '400 20px Poppins';
+    ctx.fillText('Ella dijo que sí', 345, 748);
+    ctx.fillText('El más feliz del mundo', W - 345, 748);
+
+    // Sello
+    ctx.fillStyle = '#d6215f';
+    ctx.beginPath(); ctx.arc(W / 2, 715, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffd36e'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(W / 2, 715, 52, 0, Math.PI * 2); ctx.stroke();
+    corazon(W / 2, 705, 2.6, '#fff');
+    ctx.fillStyle = '#fff'; ctx.font = '600 15px Poppins';
+    ctx.fillText('APROBADO', W / 2, 752);
+  }
+
+  document.getElementById('descargar').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = 'certificado-de-noviazgo.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  function aceptar() {
+    const ahora = new Date();
+    const fecha = ahora.toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' });
+    const hora = ahora.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
+    fechaTexto = `Firmado el ${fecha} a las ${hora}`;
+    dibujarCertificado();
+    carta.classList.remove('visible');
+    no.style.display = 'none';
+    final.classList.add('visible');
+    const conf = ['💖', '💕', '🎉', '❤️', '✨', '🌹', '💘'];
+    for (let i = 0; i < 120; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confeti';
+        c.textContent = conf[Math.floor(Math.random() * conf.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.fontSize = (18 + Math.random() * 26) + 'px';
+        c.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 6000);
+      }, i * 40);
+    }
+  }
+</script>
+</body>
+</html>
